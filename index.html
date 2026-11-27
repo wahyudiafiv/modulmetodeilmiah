@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi Detektif Variabel – Kimia Kelas X</title>
+<style>
+:root{--bg:#F0F4F8;--card:#fff;--tx:#0F172A;--b:#DC2626;--t:#2563EB;--k:#0D9488;--mut:#475569;--ln:#CBD5E1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:1.125rem/1.7 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ln);padding:10px 16px}
+header b{font-size:1rem}
+.bar{height:12px;background:#E2E8F0;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--t),var(--k));transition:width .4s}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 2px 10px #0f172a14;margin-bottom:18px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0}
+h2{font-size:1.6rem;line-height:1.3;margin:0 0 .5em}
+h3{font-size:1.5rem;margin:.2em 0}
+p{margin:.6em 0}
+.cb{color:var(--b);font-weight:800}.ct{color:var(--t);font-weight:800}.ck{color:var(--k);font-weight:800}
+button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--tx);background:#fff;color:var(--tx);border-radius:12px;padding:10px 16px;margin:4px 4px 4px 0}
+button:hover{background:#E2E8F0}button:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+button.on{background:var(--tx);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.nav button{background:var(--tx);color:#fff}.nav button:disabled{opacity:.35;cursor:default}
+svg{width:100%;height:auto;display:block;min-height:320px;background:#F8FAFC;border-radius:12px;border:2px solid var(--ln)}
+svg text{font-family:inherit;font-weight:700;font-size:15px}
+.box{border-left:8px solid var(--t);background:#EFF6FF;padding:12px 16px;border-radius:10px;margin:12px 0}
+.box.r{border-color:var(--b);background:#FEF2F2}.box.g{border-color:var(--k);background:#F0FDFA}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.flip{min-height:230px;border-radius:16px;color:#fff;padding:18px;text-align:left;font-weight:400;border:0;display:block;width:100%;margin:0}
+.flip:hover{filter:brightness(1.08)}
+.flip big{font-size:1.5rem;font-weight:800;display:block;line-height:1.25;margin-bottom:6px}
+.chip{display:inline-block;padding:2px 12px;border-radius:999px;color:#fff;font-weight:800;margin:2px;cursor:pointer;border:0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border:2px solid var(--ln);padding:10px;text-align:center}
+th button{width:100%;margin:0;background:#EEF2F7}
+th button.b{background:var(--b);color:#fff;border-color:var(--b)}th button.t{background:var(--t);color:#fff;border-color:var(--t)}th button.k{background:var(--k);color:#fff;border-color:var(--k)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.steps button{min-height:84px;margin:0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:#CCFBF1;border-color:var(--k)}.opt.no{background:#FEE2E2;border-color:var(--b)}
+.fb{padding:10px 14px;border-radius:10px;margin:6px 0;font-weight:600}
+.fb.ok{background:#CCFBF1;color:#064E48}.fb.no{background:#FEE2E2;color:#7F1D1D}
+.tag{font-size:1rem;color:var(--mut)}
+.aud{background:linear-gradient(135deg,#FFF7ED,#FEF2F2);border:2px solid var(--b);border-radius:16px;padding:12px 16px;margin-bottom:14px;box-shadow:0 2px 10px #0f172a14}
+.aud b{display:block;font-size:1.125rem;margin-bottom:6px}
+.aud audio{width:100%;height:44px}
+.aud small{display:none;color:#7F1D1D;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:520px){main{padding:12px 8px}.card{padding:16px}h1{font-size:1.6rem}}
+</style></head>
+<body>
+<header><b id="hl">Tahap 1 dari 6</b><div class="bar"><i id="pb"></i></div></header>
+<main><div class="aud" id="aud"></div><div id="app"></div></main>
+<script>
+const $=s=>document.querySelector(s);
+const C={b:'#DC2626',t:'#2563EB',k:'#0D9488'};
+let cur=0,S={m1:'curang',spoon:1,flip:[0,0,0],chip:null,sc:'valid',hcol:null,st5:0,tolak:false,q:{},score:0};
+const names=['Konflik: Curang vs Adil','Kenali 3 Tokoh Utama','Kontrol Dilanggar?','Jurus Detektif Tabel','Langkah Metode Ilmiah','Misi Detektif'];
+
+function pill(x,y,t,c,tc){const w=t.length*8.6+22;return `<rect x="${x-w/2}" y="${y-16}" width="${w}" height="30" rx="15" fill="${c}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${tc||'#fff'}">${t}</text>`}
+function glass(cx,w,h,col,n){const y=250,x=cx-w/2;let s=`<path d="M${x} ${y-h}L${x+8} ${y}H${x+w-8}L${x+w} ${y-h}Z" fill="#E0F2FE" stroke="#0F172A" stroke-width="3"/><path d="M${x+2} ${y-h*.8}L${x+9} ${y-3}H${x+w-9}L${x+w-2} ${y-h*.8}Z" fill="${col}" opacity=".75"/>`;
+ for(let i=0;i<n;i++)s+=`<rect x="${cx-w/2+10+i*18}" y="${y-14}" width="14" height="10" rx="3" fill="#fff" stroke="#0F172A" stroke-width="1.5"/>`;return s}
+
+function s1(){
+ const cur_=S.m1==='curang';let svg;
+ if(cur_){svg=`<svg viewBox="0 0 700 330" role="img" aria-label="Gelas A kecil dingin 3 sendok versus gelas B besar panas 1 sendok">
+ ${glass(150,90,100,'#93C5FD',3)}${glass(500,140,160,'#FDBA74',1)}
+ ${pill(150,60,'Gelas A: kecil',C.k)}${pill(150,92,'Air dingin',C.t)}${pill(150,124,'3 sendok gula',C.b)}
+ ${pill(500,40,'Gelas B: besar',C.k)}${pill(500,72,'Air panas',C.t)}${pill(500,104,'1 sendok gula',C.b)}
+ <circle cx="325" cy="170" r="42" fill="#DC2626"/><path d="M305 150L345 190M345 150L305 190" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+ ${pill(350,296,'Ukuran, suhu, dan gula ikut berbeda → tidak bisa disimpulkan!','#0F172A')}</svg>`}
+ else{const n=S.spoon,sw=['Kurang manis','Manis','Sangat manis'][n-1];
+ svg=`<svg viewBox="0 0 700 330" role="img" aria-label="Tiga gelas identik, hanya sendok gula berbeda">
+ ${[1,2,3].map((k,i)=>glass(140+i*210,90,110,'#FCD34D',k)+pill(140+i*210,282,k+' sendok gula',k===n?C.b:'#94A3B8')).join('')}
+ ${pill(350,34,'Dikunci sama: gelas 200 mL · air 25 °C',C.k)}
+ <rect x="200" y="62" width="300" height="22" rx="11" fill="#E2E8F0"/><rect x="200" y="62" width="${100*n}" height="22" rx="11" fill="${C.t}"/>
+ ${pill(350,112,'Kemanisan: '+sw,C.t)}</svg>`}
+ return `<h2>Tahap 1 – Lomba Teh Manis: Curang atau Adil?</h2>
+ <p>Dimas dan Sari berlomba membuat es teh paling manis. Dimas memakai gelas kecil berisi air dingin dan 3 sendok gula. Sari memakai gelas besar berisi air panas dan 1 sendok gula. Teh Dimas terasa lebih manis. "Berarti gula banyak = manis!" kata Dimas. Setujukah kamu?</p>
+ <button class="${cur_?'on':''}" onclick="S.m1='curang';render()">✖ Eksperimen Curang</button><button class="${cur_?'':'on'}" onclick="S.m1='adil';render()">✔ Eksperimen Adil</button>
+ ${svg}
+ <div class="box ${cur_?'r':'g'}">${cur_?'Terlalu banyak hal berbeda sekaligus (ukuran gelas, suhu, jumlah gula). Kita tidak tahu mana penyebab kemanisan.':'Hanya <b class="cb">jumlah gula</b> yang diubah. Gelas, volume air, dan suhu <b class="ck">disamakan</b>. Kini perbedaan <b class="ct">kemanisan</b> pasti karena gula.'}</div>
+ ${cur_?'':`<p>Pilih jumlah sendok: ${[1,2,3].map(k=>`<button class="${S.spoon===k?'on':''}" onclick="S.spoon=${k};render()">${k} sendok</button>`).join('')}</p>`}`}
+
+function s2(){
+ const cards=[['Si Pembeda','Variabel Bebas','Tombol yang sengaja kamu ubah-ubah. Contoh: jumlah sendok gula.',C.b],
+ ['Si Akibat','Variabel Terikat','Hasil yang kamu ukur atau amati; nilainya bergantung pada Si Pembeda. Contoh: tingkat kemanisan.',C.t],
+ ['Si Penjaga Keadilan','Variabel Kontrol','Semua faktor lain yang wajib disamakan agar adil. Contoh: ukuran gelas, volume dan suhu air.',C.k]];
+ const parts=[['Variabel Bebas','jumlah gula',C.b,'Yang diubah-ubah'],['Variabel Terikat','tingkat kemanisan',C.t,'Yang diukur']];
+ return `<h2>Tahap 2 – Kenali 3 Tokoh Utama</h2><p>Ketuk kartu untuk membalik dan melihat istilah resminya.</p>
+ <div class="tri">${cards.map((c,i)=>`<button class="flip" style="background:${c[3]}" onclick="S.flip[${i}]^=1;render()">${S.flip[i]?`<big>${c[1]}</big>${c[2]}`:`<big>${c[0]}</big>Ketuk untuk tahu istilah sainsnya`}</button>`).join('')}</div>
+ <div class="box"><b>Rumus Cepat Judul Percobaan:</b><br>"Pengaruh <span class="cb">[Variabel Bebas]</span> terhadap <span class="ct">[Variabel Terikat]</span>"
+ <p>Contoh – ketuk bagian katanya:<br>Pengaruh <button class="chip" style="background:${C.b}" onclick="S.chip=0;render()">jumlah gula</button> terhadap <button class="chip" style="background:${C.t}" onclick="S.chip=1;render()">tingkat kemanisan</button></p>
+ ${S.chip===null?'':`<div class="fb ${S.chip?'ok':'ok'}" style="background:#fff">"${parts[S.chip][1]}" = <b style="color:${parts[S.chip][2]}">${parts[S.chip][0]}</b> (${parts[S.chip][3]}).</div>`}</div>`}
+
+function s3(){
+ const v=S.sc==='valid',h=v?[40,64,88]:[40,16,88],P=['0 g','5 g','10 g'];
+ let svg='<svg viewBox="0 0 700 420" role="img" aria-label="Tiga pot cabai dengan dosis pupuk berbeda">';
+ const cols=[130,350,570];
+ [['Langkah 1: Perlakuan awal',16],['Langkah 2: Tumbuh 2 minggu',150],['Langkah 3: Kesimpulan',330]].forEach(r=>svg+=`<text x="8" y="${r[1]+4}" font-size="14" fill="#475569">${r[0]}</text>`);
+ cols.forEach((x,i)=>{const dark=!v&&i===1;
+  svg+=`<rect x="${x-34}" y="48" width="68" height="40" rx="6" fill="#B45309"/>${pill(x,110,'Pupuk '+P[i],C.b)}`;
+  svg+=dark?pill(x,36,'🗄 Lemari gelap',C.k):pill(x,36,'☀ Cahaya sama',C.k);
+  const hh=h[i];svg+=`<rect x="${x-30}" y="${300-30}" width="60" height="30" rx="5" fill="#B45309"/><rect x="${x-3}" y="${270-hh}" width="6" height="${hh}" fill="${dark?'#D4D4A0':'#16A34A'}"/><circle cx="${x-14}" cy="${270-hh+8}" r="9" fill="${dark?'#E5E7D0':'#22C55E'}"/><circle cx="${x+14}" cy="${270-hh+14}" r="9" fill="${dark?'#E5E7D0':'#22C55E'}"/>`;
+  svg+=pill(x,190,'Tinggi '+h[i]+' cm',C.t)});
+ svg+=v?pill(350,350,'Valid: beda tinggi pasti karena pupuk',C.k)+pill(350,388,'Hanya variabel bebas yang berbeda',C.k):pill(350,350,'Sesat! Pot 2 pendek karena gelap, bukan pupuk',C.b)+pill(350,388,'Variabel kontrol (cahaya) dilanggar',C.b);
+ return `<h2>Tahap 3 – Apa Jadinya Jika Variabel Kontrol Dilanggar?</h2>
+ <p>Tiga pot cabai diberi pupuk 0 g, 5 g, dan 10 g. Variabel bebas: <b class="cb">dosis pupuk</b>. Variabel terikat: <b class="ct">tinggi tanaman</b>. Variabel kontrol: <b class="ck">cahaya, air, jenis tanah</b>.</p>
+ <button class="${v?'on':''}" onclick="S.sc='valid';render()">Skenario Valid (Cahaya &amp; Air Disamakan)</button><button class="${v?'':'on'}" onclick="S.sc='rusak';render()">Skenario Rusak (Pot 2 Ditaruh di Lemari Gelap)</button>
+ ${svg}</svg><div class="box ${v?'g':'r'}">${v?'Semakin banyak pupuk, tanaman semakin tinggi. Karena yang lain sama, kesimpulanmu bisa dipercaya.':'Pot 2 pendek. Apakah pupuk 5 g merusak tanaman? Belum tentu! Kegelapan ikut berpengaruh, jadi penyebabnya tercampur dan kesimpulan menjadi sesat.'}</div>`}
+
+const T={cols:[['Massa Mg','k','0,2 g','0,2 g','0,2 g','0,2 g','Massa Mg sama di semua percobaan → dikontrol.'],
+ ['Konsentrasi HCl','b','0,5 M','1,0 M','1,5 M','2,0 M','Berubah teratur (0,5; 1,0; 1,5; 2,0) → sengaja diubah.'],
+ ['Volume HCl','k','50 mL','50 mL','50 mL','50 mL','Sama terus → dikontrol.'],
+ ['Waktu Reaksi','t','120 s','70 s','45 s','30 s','Hasil ukur stopwatch, nilainya bergantung pada konsentrasi → diukur.']]};
+const KL={b:'Variabel Bebas',t:'Variabel Terikat',k:'Variabel Kontrol'};
+function s4(){
+ const c=S.hcol,D=T.cols;
+ return `<h2>Tahap 4 – Jurus Detektif Tabel Data</h2>
+ <div class="box"><span class="cb">Angka berubah teratur</span> = variabel bebas.<br><span class="ck">Angka sama terus</span> = variabel kontrol.<br><span class="ct">Angka hasil ukur alat</span> = variabel terikat.</div>
+ <p>Percobaan reaksi pita Mg + larutan HCl. Ketuk judul kolom, lalu tebak jenis variabelnya.</p>
+ <div style="overflow-x:auto"><table><tr>${D.map((d,i)=>`<th><button class="${S['v'+i]?S['v'+i]:''} ${c===i?'on':''}" onclick="S.hcol=${i};render()">${d[0]}</button></th>`).join('')}</tr>
+ ${[0,1,2,3].map(r=>`<tr>${D.map(d=>`<td>${d[2+r]}</td>`).join('')}</tr>`).join('')}</table></div>
+ ${c===null?'<p class="tag">Belum ada kolom yang dipilih.</p>':`<p>Kolom <b>${D[c][0]}</b> adalah…</p>${['b','t','k'].map(k=>`<button onclick="g4('${k}')" style="border-color:${C[k]}">${KL[k]}</button>`).join('')}<div id="f4">${S['r'+c]||''}</div>`}`}
+function g4(k){const c=S.hcol,d=T.cols[c];
+ if(k===d[1]){S['v'+c]=k;S['r'+c]=`<div class="fb ok">✔ Benar! ${d[6]}</div>`}else S['r'+c]=`<div class="fb no">✖ Belum tepat. Petunjuk: ${d[6].split('→')[0]}</div>`;render()}
+
+const ST=[['1 Observasi','Paku besi di tempat lembap cepat berkarat, di tempat kering tidak.'],
+['2 Rumusan Masalah','Apakah air memengaruhi perkaratan paku besi?'],
+['3 Hipotesis','Jika paku direndam air, maka paku lebih cepat berkarat daripada paku di tempat kering.'],
+['4 Eksperimen &amp; Variabel','Bebas: ada/tidaknya air. Terikat: banyak karat. Kontrol: jenis dan ukuran paku, suhu, lama pengamatan.'],
+['5 Analisis Data','Bandingkan karat paku basah dan kering tiap hari, catat dalam tabel atau grafik.'],
+['6 Kesimpulan','Paku yang terkena air lebih cepat berkarat, jadi hipotesis diterima.']];
+function s5(){return `<h2>Tahap 5 – Alur Kerja Detektif: Metode Ilmiah</h2><p>Ketuk setiap langkah untuk melihat contoh kasus perkaratan paku besi.</p>
+ <div class="steps">${ST.map((s,i)=>`<button class="${S.st5===i?'on':''}" onclick="S.st5=${i};render()">${s[0]}</button>`).join('')}</div>
+ <div class="box g"><b>${ST[S.st5][0]}</b><br>${ST[S.st5][1]}</div>
+ <h3>Bagaimana jika hasil menolak hipotesis?</h3><p>Misalkan paku di air justru tidak berkarat.</p>
+ <button onclick="S.tolak=!S.tolak;render()">${S.tolak?'Sembunyikan':'Lihat apa yang dilakukan ilmuwan'}</button>
+ ${S.tolak?`<div class="box r"><b>Sikap ilmiah:</b> jujur melaporkan data apa adanya, tidak mengubah angka agar cocok. Periksa ulang variabel kontrol, ulangi percobaan, lalu susun hipotesis baru (misalnya air perlu mengandung oksigen). Hipotesis yang ditolak tetap memberi pengetahuan baru.</div>`:''}`}
+
+const Q=[
+['Rina menyiram tiga pot kacang dengan air 10 mL, 20 mL, dan 30 mL per hari. Apa variabel bebasnya?',['Tinggi kecambah','Jumlah air','Jenis biji kacang','Warna daun'],1,'Jumlah air sengaja diubah-ubah oleh Rina.'],
+['Pada percobaan Rina, variabel terikatnya adalah…',['Tinggi kecambah','Jumlah air','Cahaya matahari','Ukuran pot'],0,'Tinggi kecambah diukur dan nilainya bergantung pada jumlah air.'],
+['Manakah yang paling tepat sebagai variabel kontrol percobaan Rina?',['Jumlah air','Tinggi kecambah','Jenis biji dan cahaya','Hasil panen'],2,'Jenis biji dan cahaya harus sama agar adil.'],
+['Judul yang benar untuk percobaan "suhu air diubah, lalu diukur lama gula larut" adalah…',['Pengaruh lama larut terhadap suhu air','Pengaruh suhu air terhadap lama gula larut','Pengaruh gula terhadap air','Suhu dan gula'],1,'Format: Pengaruh [bebas] terhadap [terikat]. Suhu adalah variabel bebas.'],
+['Tabel: konsentrasi HCl 0,5; 1,0; 1,5 M | massa Mg 0,2 g semua | volume HCl 50 mL semua | gas H₂ 10; 22; 35 mL. Variabel bebas dan terikatnya?',['Massa Mg dan volume HCl','Volume H₂ dan konsentrasi HCl','Konsentrasi HCl dan volume H₂','Volume HCl dan massa Mg'],2,'Konsentrasi berubah teratur (bebas); volume gas H₂ adalah hasil ukur (terikat).'],
+['Percobaan membandingkan laju karat: paku A (besi, 25 °C, air) dan paku B (baja, 60 °C, kering). Mengapa kesimpulannya tidak valid?',['Hanya satu paku dipakai','Banyak variabel yang berbeda sekaligus','Karat tidak bisa diukur','Air tidak berpengaruh'],1,'Bahan, suhu, dan air berbeda bersamaan, sehingga penyebab tidak bisa dipastikan.']];
+function s6(){const done=Object.keys(S.q).length===6;
+ return `<h2>Tahap 6 – Misi Detektif Variabel</h2><p>Jawab 6 soal dari mudah sampai analisis tabel ASAS.</p>
+ ${Q.map((q,i)=>{const a=S.q[i];return `<div class="card" style="box-shadow:none;border:2px solid var(--ln)"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button class="opt ${a!==undefined?(j===q[2]?'ok':(j===a?'no':'')):''}" ${a!==undefined?'disabled':''} onclick="ans(${i},${j})">${'ABCD'[j]}. ${o}</button>`).join('')}
+ ${a!==undefined?`<div class="fb ${a===q[2]?'ok':'no'}">${a===q[2]?'✔ Benar! ':'✖ Kurang tepat. '}${q[3]}</div>`:''}</div>`}).join('')}
+ ${done?`<div class="box g"><h3>Skor: ${S.score} / 6</h3>${S.score>=5?'Detektif hebat! Kamu siap menghadapi soal ASAS.':'Ulangi Tahap 2 dan 4, lalu coba lagi.'}</div><button onclick="S.q={};S.score=0;render()">Ulangi Misi</button>`:''}`}
+function ans(i,j){S.q[i]=j;if(j===Q[i][2])S.score++;render()}
+
+const F=[s1,s2,s3,s4,s5,s6];
+function render(){const y=scrollY;$('#app').innerHTML=`<div class="card">${F[cur]()}<div class="nav"><button ${cur?'':'disabled'} onclick="go(-1)">← Sebelumnya</button>${cur<5?'<button onclick="go(1)">Lanjut ke Tahap Berikutnya →</button>':''}</div></div>`;
+ $('#hl').textContent=`Tahap ${cur+1} dari 6 – ${names[cur]}`;$('#pb').style.width=((cur+1)/6*100)+'%';scrollTo(0,y)}
+function setAud(){const n=cur+1;$('#aud').innerHTML=`<b>🎧 Dengarkan Penjelasan Pak Guru (Tahap ${n})</b><audio id="ap" controls preload="none" src="tahap${n}.mp4">Peramban Anda tidak mendukung audio.</audio><small id="ae">File tahap${n}.mp4 belum ditemukan. Letakkan di folder yang sama dengan index.html.</small>`;
+ $('#ap').addEventListener('error',()=>{$('#ae').style.display='block'})}
+function stopAudio(){document.querySelectorAll('audio').forEach(a=>{a.pause()})}
+function go(d){stopAudio();cur+=d;setAud();render();scrollTo(0,0)}
+setAud();render();
+</script></body></html>
